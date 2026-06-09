@@ -1,0 +1,126 @@
+.wt-overlay {
+  position: fixed;
+  inset: 0;
+  z-index: 300;
+  display: flex;
+  align-items: flex-start;       /* never clip the top on short windows */
+  justify-content: center;
+  padding: 24px;
+  overflow-y: auto;              /* tall card stays fully reachable */
+  background: rgba(5, 4, 18, 0.74);
+  backdrop-filter: blur(5px);
+  animation: wt-fade 0.18s ease;
+}
+@keyframes wt-fade {
+  from { opacity: 0; }
+  to   { opacity: 1; }
+}
+
+.wt-card {
+  position: relative;
+  width: min(480px, 100%);
+  margin: 9vh auto;              /* sit a bit below the top, vertically balanced */
+  padding: 30px 28px 22px;
+  text-align: center;
+  border: 1px solid rgba(255, 255, 255, 0.14);
+  border-radius: 20px;
+  background: linear-gradient(180deg, #1b1940 0%, #14132c 100%);
+  box-shadow: 0 30px 80px rgba(0, 0, 0, 0.65);
+  animation: wt-pop 0.2s ease;
+}
+@keyframes wt-pop {
+  from { transform: translateY(12px) scale(0.97); opacity: 0; }
+  to   { transform: translateY(0) scale(1); opacity: 1; }
+}
+
+.wt-skip {
+  position: absolute;
+  top: 14px;
+  right: 16px;
+  border: none;
+  background: transparent;
+  color: rgba(255, 255, 255, 0.5);
+  font-size: 13px;
+  cursor: pointer;
+  transition: color 0.12s ease;
+}
+.wt-skip:hover { color: rgba(255, 255, 255, 0.9); }
+
+.wt-emoji {
+  font-size: 46px;
+  line-height: 1;
+  margin-bottom: 14px;
+}
+.wt-title {
+  margin: 0 0 10px;
+  font-size: 20px;
+  font-weight: 700;
+  color: #fff;
+}
+.wt-text {
+  margin: 0 auto;
+  max-width: 40ch;
+  font-size: 14.5px;
+  line-height: 1.55;
+  color: rgba(255, 255, 255, 0.76);
+}
+
+.wt-dots {
+  display: flex;
+  justify-content: center;
+  gap: 8px;
+  margin: 22px 0 18px;
+}
+.wt-dot {
+  width: 8px;
+  height: 8px;
+  border-radius: 50%;
+  background: rgba(255, 255, 255, 0.22);
+  cursor: pointer;
+  transition: background 0.15s ease, transform 0.15s ease;
+}
+.wt-dot.is-on {
+  background: #8be9c5;
+  transform: scale(1.25);
+}
+
+.wt-actions {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+}
+.wt-count {
+  font-size: 12px;
+  color: rgba(255, 255, 255, 0.5);
+}
+.wt-btn {
+  height: 38px;
+  min-width: 96px;
+  padding: 0 18px;
+  border-radius: 10px;
+  font-size: 14px;
+  font-weight: 600;
+  cursor: pointer;
+  transition: background 0.15s ease, border-color 0.15s ease, opacity 0.15s ease;
+}
+.wt-btn.ghost {
+  border: 1px solid rgba(255, 255, 255, 0.2);
+  background: transparent;
+  color: rgba(255, 255, 255, 0.85);
+}
+.wt-btn.ghost:hover:not(:disabled) {
+  background: rgba(255, 255, 255, 0.08);
+}
+.wt-btn.ghost:disabled {
+  opacity: 0.35;
+  cursor: default;
+}
+.wt-btn.primary {
+  border: none;
+  background: linear-gradient(135deg, #34d399, #22b894);
+  color: #06241b;
+}
+.wt-btn.primary:hover {
+  filter: brightness(1.07);
+}

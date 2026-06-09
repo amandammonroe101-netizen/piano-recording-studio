@@ -1,0 +1,153 @@
+.guide-btn {
+  height: 30px;
+  padding: 0 14px;
+  border: 1px solid rgba(255, 255, 255, 0.18);
+  border-radius: 15px;
+  background: rgba(255, 255, 255, 0.06);
+  color: rgba(255, 255, 255, 0.88);
+  font-size: 13px;
+  font-weight: 600;
+  cursor: pointer;
+  white-space: nowrap;
+  transition: background 0.15s ease, border-color 0.15s ease;
+}
+.guide-btn:hover {
+  background: rgba(255, 255, 255, 0.12);
+  border-color: rgba(255, 255, 255, 0.3);
+}
+
+/* ── Coach tour ─────────────────────────────────────────────── */
+.coach-root {
+  position: fixed;
+  inset: 0;
+  z-index: 250;
+  animation: coach-fade 0.15s ease;
+}
+@keyframes coach-fade {
+  from { opacity: 0; }
+  to   { opacity: 1; }
+}
+
+/* Full-screen dim used when a step has no on-screen target. */
+.coach-dim {
+  position: absolute;
+  inset: 0;
+  background: rgba(5, 4, 18, 0.6);
+}
+
+/* Spotlight: a transparent hole over the target with the rest dimmed
+   via a giant box-shadow. pointer-events:none so the page underneath
+   still shows through clearly. */
+.coach-spotlight {
+  position: absolute;
+  border-radius: 10px;
+  box-shadow: 0 0 0 9999px rgba(5, 4, 18, 0.62);
+  outline: 2px solid #8be9c5;
+  outline-offset: 1px;
+  pointer-events: none;
+  transition: top 0.18s ease, left 0.18s ease, width 0.18s ease, height 0.18s ease;
+}
+
+.coach-card {
+  position: absolute;
+  z-index: 251;
+  padding: 14px 16px 14px;
+  border: 1px solid rgba(255, 255, 255, 0.16);
+  border-radius: 14px;
+  background: #15142e;
+  box-shadow: 0 18px 48px rgba(0, 0, 0, 0.6);
+  animation: coach-pop 0.16s ease;
+}
+@keyframes coach-pop {
+  from { transform: translateY(6px); opacity: 0; }
+  to   { transform: translateY(0); opacity: 1; }
+}
+
+.coach-card-head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+  margin-bottom: 6px;
+}
+.coach-card-eyebrow {
+  font-size: 11px;
+  font-weight: 600;
+  letter-spacing: 0.03em;
+  text-transform: uppercase;
+  color: rgba(139, 233, 197, 0.85);
+}
+.coach-card-close {
+  width: 24px;
+  height: 24px;
+  flex: none;
+  border: none;
+  border-radius: 7px;
+  background: rgba(255, 255, 255, 0.06);
+  color: rgba(255, 255, 255, 0.65);
+  font-size: 12px;
+  cursor: pointer;
+  transition: background 0.12s ease, color 0.12s ease;
+}
+.coach-card-close:hover {
+  background: rgba(255, 80, 80, 0.18);
+  color: #ff8a8a;
+}
+
+.coach-step-num {
+  font-size: 11px;
+  color: rgba(255, 255, 255, 0.45);
+  margin-bottom: 4px;
+}
+.coach-step-title {
+  font-size: 15px;
+  font-weight: 700;
+  color: #fff;
+  margin-bottom: 5px;
+}
+.coach-step-text {
+  font-size: 13.5px;
+  line-height: 1.5;
+  color: rgba(255, 255, 255, 0.78);
+}
+
+.coach-actions {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+  margin-top: 14px;
+}
+.coach-actions-right {
+  display: flex;
+  gap: 8px;
+}
+.coach-btn {
+  height: 32px;
+  padding: 0 14px;
+  border-radius: 8px;
+  font-size: 13px;
+  font-weight: 600;
+  cursor: pointer;
+  transition: background 0.14s ease, border-color 0.14s ease, opacity 0.14s ease;
+}
+.coach-btn.ghost {
+  border: 1px solid rgba(255, 255, 255, 0.18);
+  background: transparent;
+  color: rgba(255, 255, 255, 0.82);
+}
+.coach-btn.ghost:hover:not(:disabled) {
+  background: rgba(255, 255, 255, 0.08);
+}
+.coach-btn.ghost:disabled {
+  opacity: 0.35;
+  cursor: default;
+}
+.coach-btn.primary {
+  border: none;
+  background: linear-gradient(135deg, #34d399, #22b894);
+  color: #06241b;
+}
+.coach-btn.primary:hover {
+  filter: brightness(1.07);
+}
